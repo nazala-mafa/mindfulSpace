@@ -18,7 +18,10 @@ class MoodEntryFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'user_id' => \App\Models\User::factory(),
+            'mood_score' => $this->faker->numberBetween(1, 5),
+            'tags' => $this->faker->words(3),
+            'notes' => $this->faker->sentence(),
         ];
     }
 }
