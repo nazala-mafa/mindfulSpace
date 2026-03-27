@@ -38,7 +38,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/analytics', [AnalyticsController::class, 'index'])->name('analytics.index');
     Route::get('/analytics/history', [AnalyticsController::class, 'history'])->name('analytics.history');
-    Route::get('/analytics/history/{id}', [AnalyticsController::class, 'show'])->name('analytics.show');
+    Route::get('/analytics/history/{result}', [AnalyticsController::class, 'show'])->name('analytics.show');
+    Route::get('/analytics/export', [AnalyticsController::class, 'export'])->name('analytics.export');
 });
 
 Route::get('/help', function () {

@@ -10,9 +10,10 @@
         </div>
         
         <div class="flex gap-2">
-            <button class="px-5 py-3 bg-white/5 border border-white/10 text-white rounded-xl text-sm font-medium hover:bg-white/10 transition-colors">PHQ-9</button>
-            <button class="px-5 py-3 bg-white/5 border border-white/10 text-white rounded-xl text-sm font-medium hover:bg-white/10 transition-colors">GAD-7</button>
-            <button class="px-5 py-3 bg-ocean-500 text-deep-base rounded-xl text-sm font-bold shadow-[0_0_15px_rgba(20,184,166,0.3)]">All Tests</button>
+            <a href="{{ route('analytics.export') }}" class="px-6 py-3 bg-white/5 border border-white/10 text-white rounded-xl text-sm font-medium hover:bg-white/10 transition-colors flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                Download CSV
+            </a>
         </div>
     </div>
 
@@ -27,60 +28,51 @@
         
         <!-- List Items -->
         <div class="flex flex-col mt-2">
-            
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center px-6 py-5 hover:bg-white/5 border border-transparent hover:border-white/5 rounded-2xl transition-all group">
-                <div class="col-span-1 md:col-span-3 text-sm font-medium text-gray-300">Today, 9:41 AM</div>
-                <div class="col-span-1 md:col-span-4">
-                    <span class="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 px-3 py-1 rounded-md text-xs font-bold uppercase tracking-widest shadow-sm">GAD-7 <span class="text-indigo-500/50">Anxiety</span></span>
+            @forelse($results as $result)
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center px-6 py-5 hover:bg-white/5 border border-transparent hover:border-white/5 rounded-2xl transition-all group">
+                    <div class="col-span-1 md:col-span-3 text-sm font-medium text-gray-300">
+                        {{ $result->created_at->format('M d, Y') }}
+                        <span class="block md:inline md:ml-1 text-[10px] text-gray-500 font-bold uppercase tracking-widest">{{ $result->created_at->format('g:i A') }}</span>
+                    </div>
+                    <div class="col-span-1 md:col-span-4">
+                        <span class="inline-flex items-center gap-2 bg-ocean-500/10 border border-ocean-500/20 text-ocean-300 px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-[0.2em] shadow-sm">
+                            {{ $result->assessment->name }}
+                        </span>
+                    </div>
+                    <div class="col-span-1 md:col-span-2 flex flex-row md:flex-col items-center md:items-start gap-4 md:gap-0">
+                        <span class="text-xl font-bold text-white">{{ $result->total_score }}<span class="text-xs text-gray-500 font-normal ml-0.5">/{{ $result->assessment->slug === 'phq-9' ? 27 : ($result->assessment->slug === 'gad-7' ? 21 : 40) }}</span></span>
+                        <span class="text-[9px] tracking-widest uppercase font-black mt-1
+                            @if(str_contains($result->severity_label, 'Severe') || str_contains($result->severity_label, 'High'))
+                                text-rose-500
+                            @elseif(str_contains($result->severity_label, 'Moderate'))
+                                text-yellow-500
+                            @else
+                                text-emerald-400
+                            @endif
+                        ">{{ $result->severity_label }}</span>
+                    </div>
+                    <div class="col-span-1 md:col-span-3 text-left md:text-right mt-2 md:mt-0">
+                        <a href="{{ route('analytics.show', $result->id) }}" class="text-ocean-400 hover:text-white text-xs font-bold uppercase tracking-widest transition-all flex items-center md:justify-end gap-2 w-full md:opacity-0 group-hover:opacity-100 group-hover:translate-x-1">
+                            View Details <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
                 </div>
-                <div class="col-span-1 md:col-span-2 flex flex-row md:flex-col items-center md:items-start gap-4 md:gap-0">
-                    <span class="text-lg font-bold text-white">8<span class="text-xs text-gray-500 font-normal">/21</span></span>
-                    <span class="text-[10px] text-yellow-500 tracking-widest uppercase font-bold mt-1">Moderate</span>
-                </div>
-                <div class="col-span-1 md:col-span-3 text-left md:text-right mt-2 md:mt-0">
-                    <a href="{{ route('analytics.show', 1) }}" class="text-ocean-400 hover:text-white text-xs font-bold uppercase tracking-widest transition-colors flex items-center md:justify-end gap-1 w-full md:opacity-0 group-hover:opacity-100">
-                        View Details <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </a>
-                </div>
-            </div>
 
-            <!-- Divider -->
-            <div class="px-4 py-2"><div class="h-px bg-white/5 w-full"></div></div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center px-6 py-5 hover:bg-white/5 border border-transparent hover:border-white/5 rounded-2xl transition-all group">
-                <div class="col-span-1 md:col-span-3 text-sm font-medium text-gray-300">2 Weeks Ago</div>
-                <div class="col-span-1 md:col-span-4">
-                    <span class="inline-flex items-center gap-2 bg-ocean-500/10 border border-ocean-500/20 text-ocean-400 px-3 py-1 rounded-md text-xs font-bold uppercase tracking-widest shadow-sm">PHQ-9 <span class="text-ocean-500/50">Depression</span></span>
+                @if(!$loop->last)
+                    <div class="px-4 py-1"><div class="h-px bg-white/5 w-full"></div></div>
+                @endif
+            @empty
+                <div class="p-20 text-center flex flex-col items-center gap-6">
+                    <div class="w-20 h-20 rounded-full bg-white/5 border border-white/5 flex items-center justify-center">
+                        <svg class="w-10 h-10 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                    </div>
+                    <p class="text-gray-500 italic font-light">No assessment history found.</p>
                 </div>
-                <div class="col-span-1 md:col-span-2 flex flex-row md:flex-col items-center md:items-start gap-4 md:gap-0">
-                    <span class="text-lg font-bold text-white">4<span class="text-xs text-gray-500 font-normal">/27</span></span>
-                    <span class="text-[10px] text-emerald-400 tracking-widest uppercase font-bold mt-1">Minimal</span>
-                </div>
-                <div class="col-span-1 md:col-span-3 text-left md:text-right mt-2 md:mt-0">
-                    <a href="{{ route('analytics.show', 1) }}" class="text-ocean-400 hover:text-white text-xs font-bold uppercase tracking-widest transition-colors flex items-center md:justify-end gap-1 w-full md:opacity-0 group-hover:opacity-100">
-                        View Details <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </a>
-                </div>
-            </div>
-            
-            <div class="px-4 py-2"><div class="h-px bg-white/5 w-full"></div></div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center px-6 py-5 hover:bg-white/5 border border-transparent hover:border-white/5 rounded-2xl transition-all group">
-                <div class="col-span-1 md:col-span-3 text-sm font-medium text-gray-300">Oct 05, 2024</div>
-                <div class="col-span-1 md:col-span-4">
-                    <span class="inline-flex items-center gap-2 bg-ocean-500/10 border border-ocean-500/20 text-ocean-400 px-3 py-1 rounded-md text-xs font-bold uppercase tracking-widest shadow-sm">PHQ-9 <span class="text-ocean-500/50">Depression</span></span>
-                </div>
-                <div class="col-span-1 md:col-span-2 flex flex-row md:flex-col items-center md:items-start gap-4 md:gap-0">
-                    <span class="text-lg font-bold text-white">9<span class="text-xs text-gray-500 font-normal">/27</span></span>
-                    <span class="text-[10px] text-yellow-500 tracking-widest uppercase font-bold mt-1">Moderate</span>
-                </div>
-                <div class="col-span-1 md:col-span-3 text-left md:text-right mt-2 md:mt-0">
-                    <a href="{{ route('analytics.show', 1) }}" class="text-ocean-400 hover:text-white text-xs font-bold uppercase tracking-widest transition-colors flex items-center md:justify-end gap-1 w-full md:opacity-0 group-hover:opacity-100">
-                        View Details <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </a>
-                </div>
-            </div>
-
+            @endforelse
         </div>
+    </div>
+    
+    <div class="mt-8">
+        {{ $results->links() }}
     </div>
 </x-layouts.app>

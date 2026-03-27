@@ -22,7 +22,7 @@
     </div>
 
     <!-- Glassmorphism Sidebar -->
-    <aside class="w-64 bg-deep-surface/40 backdrop-blur-2xl border-r border-white/5 hidden md:flex flex-col fixed inset-y-0 left-0 z-50">
+    <aside class="w-64 bg-deep-surface/40 backdrop-blur-2xl border-r border-white/5 hidden md:flex flex-col fixed inset-y-0 left-0 z-50 no-print">
         <div class="h-16 flex items-center px-6 border-b border-white/5 shadow-sm">
             <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-ocean-300 to-ocean-500 flex items-center justify-center mr-3 shadow-[0_0_15px_rgba(20,184,166,0.3)] hover:scale-105 transition-transform cursor-pointer">
                 <svg class="w-5 h-5 text-deep-base" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -64,7 +64,7 @@
         
         <div class="p-5 border-t border-white/5 bg-deep-base/30 relative overflow-hidden group">
             <div class="absolute inset-0 bg-red-500/5 group-hover:bg-red-500/10 transition-colors"></div>
-            <a href="/help" class="relative flex items-center justify-center gap-2 px-4 py-3 bg-red-500/10 text-red-500 rounded-xl border border-red-500/20 transition-all font-semibold shadow-[0_0_15px_rgba(239,68,68,0.05)] hover:shadow-[0_0_20px_rgba(239,68,68,0.2)] hover:text-red-400">
+            <a href="mailto:{{ config('mail.from.address') }}" class="relative flex items-center justify-center gap-2 px-4 py-3 bg-red-500/10 text-red-500 rounded-xl border border-red-500/20 transition-all font-semibold shadow-[0_0_15px_rgba(239,68,68,0.05)] hover:shadow-[0_0_20px_rgba(239,68,68,0.2)] hover:text-red-400">
                 <svg class="w-5 h-5 opacity-90 group-hover:animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
@@ -86,7 +86,7 @@
     <!-- Main Content Wrapper -->
     <div class="flex-1 flex flex-col min-w-0 md:pl-64 z-10 w-full">
         <!-- Mobile Header (Glass) -->
-        <header class="md:hidden h-16 bg-deep-surface/60 backdrop-blur-xl border-b border-white/5 flex items-center justify-between px-4 sticky top-0 z-40">
+        <header class="md:hidden h-16 bg-deep-surface/60 backdrop-blur-xl border-b border-white/5 flex items-center justify-between px-4 sticky top-0 z-40 no-print">
             <div class="flex items-center gap-3">
                 <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-ocean-300 to-ocean-500 flex items-center justify-center shadow-[0_0_10px_rgba(20,184,166,0.3)]">
                    <svg class="w-4 h-4 text-deep-base" fill="none" viewBox="0 0 24 24" stroke="currentColor">
