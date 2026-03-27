@@ -1,58 +1,86 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🌿 MindfulSpace
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**MindfulSpace** is a premium, privacy-focused mental health and tracking application designed to help you navigate your journey with clarity and calm. Built with a luxurious, glassmorphic aesthetic and clinical-grade tracking tools.
 
-## About Laravel
+## ✨ Core Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### 📊 Wellness Analytics & Insights
+- **Mood Fluctuation Tracking**: Visualize your 14-day mood journey with dynamic trend indicators.
+- **AI-Driven Wellness Insights**: Uncover hidden correlations between your activities (tags like #exercise, #sleep) and your mood scores.
+- **Clinical Reporting**: Generate and print comprehensive, high-contrast clinical reports for your healthcare providers.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 📝 Sanctuary Journal
+- **Privacy-First Encryption**: Your thoughts are protected with Laravel's native military-grade encryption.
+- **Minimalist Writing**: A clean, focused interface for reflection.
+- **Chronological History**: Effortlessly browse your past entries through a paginated archive.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 🩺 Clinical Self-Assessments
+- **Industry Standard Tools**: Built-in support for PHQ-9 (Depression), GAD-7 (Anxiety), and PSS-10 (Stress).
+- **Interactive Questionnaires**: A smooth, multi-step interface powered by Alpine.js.
+- **Automatic Scoring**: Instant clinical scoring and severity interpretation based on established medical guidelines.
 
-## Learning Laravel
+### 🎭 Daily Mood Tracker
+- **Quick Logging**: A simple, intuitive way to record your daily emotions.
+- **Tagging System**: Contextualize your mood with activity tags for better correlation insights.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 🚀 Getting Started
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Prerequisites
+- PHP 8.4+
+- Composer
+- Node.js & NPM
+- SQLite (default) or MySQL
 
-## Agentic Development
+### Installation
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd vibe
+   ```
 
-```bash
-composer require laravel/boost --dev
+2. **Install Dependencies**
+   ```bash
+   composer install
+   npm install
+   ```
 
-php artisan boost:install
-```
+3. **Environment Setup**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+4. **Initialize Database**
+   ```bash
+   php artisan migrate --seed
+   ```
 
-## Contributing
+5. **Compile Assets & Start Server**
+   ```bash
+   # In separate terminals or using concurrently
+   npm run dev
+   php artisan serve
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## 🛡️ Security & Privacy
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- **Encrypted Content**: Journal entries are encrypted in the database using your application's `APP_KEY`, ensuring they can only be read by you.
+- **Authenticated Sessions**: Strict route protection for all user data.
+- **Data Export**: Complete control over your data with CSV and PDF export options.
 
-## Security Vulnerabilities
+## 🛠️ Technology Stack
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- **Backend**: [Laravel 13](https://laravel.com)
+- **Frontend Logic**: [Alpine.js](https://alpinejs.dev)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com)
+- **Testing**: [Pest v4](https://pestphp.com)
+- **Developer Experience**: Proudly built with **Laravel Boost** and agentic AI best practices.
 
-## License
+## 📄 License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+The MindfulSpace application is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
