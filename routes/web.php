@@ -32,7 +32,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/journal/history', [JournalEntryController::class, 'history'])->name('journal.history');
 
     Route::get('/assessments', [AssessmentController::class, 'index'])->name('assessments.index');
-    Route::get('/assessments/take', [AssessmentController::class, 'take'])->name('assessments.take');
+    Route::get('/assessments/history', [AssessmentController::class, 'history'])->name('assessments.history');
+    Route::get('/assessments/{assessment}/take', [AssessmentController::class, 'take'])->name('assessments.take');
     Route::post('/assessments/{assessment}/results', [AssessmentController::class, 'store'])->name('assessments.store');
 
     Route::get('/analytics', [AnalyticsController::class, 'index'])->name('analytics.index');
