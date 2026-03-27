@@ -2,22 +2,32 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\StoreJournalEntryRequest;
 
 class JournalEntryController extends Controller
 {
     public function index()
     {
-        return view('journal.index');
+        $recentEntries = auth()->user()->journalEntries()->latest()->take(3)->get();
+
+        return view('journal.index', [
+            'recentEntries' => $recentEntries,
+        ]);
     }
 
-    public function store(Request $request)
+    public function store(StoreJournalEntryRequest $request)
     {
-        return back()->with('message', 'Journal entry saved (placeholder).');
+        auth()->user()->journalEntries()->create($request->validated());
+
+        return redirect()->route('journal.index')->with('success', 'Journal entry saved securely.');
     }
 
     public function history()
     {
-        return view('journal.history');
+        $entries = auth()->user()->journalEntries()->latest()->paginate(15);
+
+        return view('journal.history', [
+            'entries' => $entries,
+        ]);
     }
 }

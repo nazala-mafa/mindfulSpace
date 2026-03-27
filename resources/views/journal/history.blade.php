@@ -17,7 +17,7 @@
 
     <!-- Masonry-style Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        
+        @forelse($entries as $entry)
         <!-- Entry Card -->
         <a href="{{ route('journal.index') }}" class="block p-8 bg-deep-surface/20 hover:bg-deep-surface/40 backdrop-blur-xl border border-white/10 hover:border-ocean-500/30 rounded-[2.5rem] transition-all duration-300 group hover:-translate-y-1 shadow-[0_10px_30px_rgba(0,0,0,0.1)] hover:shadow-[0_15px_40px_rgba(20,184,166,0.15)] relative overflow-hidden">
             <!-- Glow effect -->
@@ -25,51 +25,22 @@
             
             <div class="flex justify-between items-start mb-6">
                 <div>
-                    <span class="text-xs font-black text-white uppercase tracking-[0.2em] block">Oct 24, 2024</span>
-                    <span class="text-[9px] font-bold text-gray-400 uppercase tracking-widest mt-1 block">9:24 AM</span>
+                    <span class="text-xs font-black text-white uppercase tracking-[0.2em] block">{{ $entry->created_at->format('M d, Y') }}</span>
+                    <span class="text-[9px] font-bold text-gray-400 uppercase tracking-widest mt-1 block">{{ $entry->created_at->format('g:i A') }}</span>
                 </div>
-                <span class="text-[9px] font-bold text-ocean-300 bg-ocean-500/10 border border-ocean-500/20 px-3 py-1.5 rounded-full uppercase tracking-[0.2em] shadow-sm">Morning Routine</span>
+                <span class="text-[9px] font-bold text-ocean-300 bg-ocean-500/10 border border-ocean-500/20 px-3 py-1.5 rounded-full uppercase tracking-[0.2em] shadow-sm">Entry</span>
             </div>
-            <h3 class="text-xl font-medium text-white mb-3">Feeling anxious about project</h3>
-            <p class="text-gray-400 font-light text-sm leading-[1.8] line-clamp-4">Woke up with my heart racing today. The deadline is approaching rapidly and I feel unprepared for the presentation. I think I will try to break down the tasks into smaller 30-minute chunks today so I don't feel completely overwhelmed. Breathe.</p>
+            <h3 class="text-xl font-medium text-white mb-3">{{ $entry->title }}</h3>
+            <p class="text-gray-400 font-light text-sm leading-[1.8] line-clamp-4">{{ $entry->body }}</p>
         </a>
-
-        <!-- Entry Card -->
-        <a href="{{ route('journal.index') }}" class="block p-8 bg-deep-surface/20 hover:bg-deep-surface/40 backdrop-blur-xl border border-white/10 hover:border-white/20 rounded-[2.5rem] transition-all duration-300 group hover:-translate-y-1 shadow-[0_10px_30px_rgba(0,0,0,0.1)] hover:shadow-[0_15px_40px_rgba(255,255,255,0.05)] relative overflow-hidden">
-            <div class="flex justify-between items-start mb-6">
-                <div>
-                    <span class="text-xs font-black text-white uppercase tracking-[0.2em] block">Oct 23, 2024</span>
-                    <span class="text-[9px] font-bold text-gray-400 uppercase tracking-widest mt-1 block">11:58 PM</span>
-                </div>
-            </div>
-            <h3 class="text-xl font-medium text-white mb-3 tracking-wide">A surprisingly good day</h3>
-            <p class="text-gray-400 font-light text-sm leading-[1.8] line-clamp-4">Took the dog to the park and actually unplugged for a few hours. I feel so much lighter right now than yesterday. The sunlight really makes a huge difference in my energy levels.</p>
-        </a>
-
-        <!-- Entry Card -->
-         <a href="{{ route('journal.index') }}" class="block p-8 bg-deep-surface/20 hover:bg-deep-surface/40 backdrop-blur-xl border border-white/10 hover:border-white/20 rounded-[2.5rem] transition-all duration-300 group hover:-translate-y-1 shadow-[0_10px_30px_rgba(0,0,0,0.1)] hover:shadow-[0_15px_40px_rgba(255,255,255,0.05)] relative overflow-hidden">
-            <div class="flex justify-between items-start mb-6">
-                <div>
-                    <span class="text-xs font-black text-white uppercase tracking-[0.2em] block">Oct 21, 2024</span>
-                    <span class="text-[9px] font-bold text-gray-400 uppercase tracking-widest mt-1 block">2:15 PM</span>
-                </div>
-            </div>
-            <h3 class="text-lg font-light text-white mb-3 italic">"What is one boundary you could set today to protect your peace?"</h3>
-            <p class="text-gray-400 font-light text-sm leading-[1.8] line-clamp-4">I need to stop answering work emails after 7 PM. It ruins my evening wind-down routine and keeps my mind racing when I am trying to sleep.</p>
-        </a>
-
-        <!-- Entry Card -->
-         <a href="{{ route('journal.index') }}" class="block p-10 bg-deep-surface/20 hover:bg-deep-surface/40 backdrop-blur-xl border border-white/10 hover:border-indigo-500/30 rounded-[2.5rem] transition-all duration-300 group hover:-translate-y-1 shadow-[0_10px_30px_rgba(0,0,0,0.1)] hover:shadow-[0_15px_40px_rgba(99,102,241,0.1)] relative overflow-hidden lg:col-span-2">
-             <div class="absolute -top-20 -right-20 w-64 h-64 bg-indigo-500/10 rounded-full blur-[80px] pointer-events-none group-hover:bg-indigo-500/20 transition-colors duration-700"></div>
-            <div class="flex justify-between items-start mb-6 relative z-10">
-                <div>
-                    <span class="text-xs font-black text-white uppercase tracking-[0.2em] block">Oct 19, 2024</span>
-                    <span class="text-[9px] font-bold text-gray-400 uppercase tracking-widest mt-1 block">8:00 AM</span>
-                </div>
-                <span class="text-[9px] font-bold text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 px-3 py-1.5 rounded-full uppercase tracking-[0.2em] shadow-sm">Weekly Recap</span>
-            </div>
-            <h3 class="text-2xl font-bold text-white mb-4 relative z-10 tracking-tight">Weekly Reflection</h3>
-            <p class="text-gray-300 font-light text-base leading-[1.8] line-clamp-3 relative z-10 md:line-clamp-none">This week was a mixed bag. Monday and Tuesday were exceptionally difficult due to the project launch, but by Thursday I finally felt like I caught my breath. I am proud of myself for not skipping my workouts even when I felt completely drained. I think the key was lowering my expectations for the workout itself—just showing up was the goal.</p>
-        </a>
+        @empty
+        <div class="col-span-full p-10 bg-deep-surface/20 text-center rounded-[2.5rem] border border-white/10">
+            <p class="text-gray-400">No journal entries found. Begin your journey today.</p>
+        </div>
+        @endforelse
+    </div>
+    
+    <div class="mt-10">
+        {{ $entries->links() }}
     </div>
 </x-layouts.app>
